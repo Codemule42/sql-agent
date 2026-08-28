@@ -12,6 +12,8 @@ from ibm_watson_machine_learning.foundation_models.extensions.langchain import W
 from langchain_community.utilities.sql_database import SQLDatabase
 from langchain_community.agent_toolkits import create_sql_agent
 
+from config import config
+
 model_id = 'ibm/granite-4-h-small'
 
 parameters = {
@@ -34,11 +36,13 @@ model = ModelInference(
 )
 
 llm = WatsonxLLM(model = model)
-mysql_username = 'root'  # Replace with your server connect information
-mysql_password = 'TGbWkWxf2iPljYE3mYm8ilBj' # Replace with your server connect information
-mysql_host = '172.21.153.222' # Replace with your server connect information
-mysql_port = '3306' # Replace with your server connect information
-database_name = 'Chinook'
+
+mysql_username = config.MYSQL_USERNAME
+mysql_password = config.MYSQL_PASSWORD
+mysql_host = config.MYSQL_HOST
+mysql_port = config.MYSQL_PORT
+database_name = config.DATABASE_NAME
+
 mysql_uri = f'mysql+mysqlconnector://{mysql_username}:{mysql_password}@{mysql_host}:{mysql_port}/{database_name}'
 db = SQLDatabase.from_uri(mysql_uri)
 
